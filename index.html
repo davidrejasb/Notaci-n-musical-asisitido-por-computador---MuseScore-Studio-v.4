@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso MuseScore 4 - Notación Musical Asistida por Computador</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ms: {
+                            dark: '#14171D',
+                            surface: '#1E222B',
+                            card: '#262B36',
+                            border: '#343B4A',
+                            accent: '#3B82F6',
+                            accentHover: '#2563EB',
+                            teal: '#14B8A6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-ms-dark text-slate-100 font-sans antialiased selection:bg-ms-accent selection:text-white min-h-screen flex flex-col">
+
+    <!-- Barra de navegación superior -->
+    <header class="sticky top-0 z-50 bg-ms-dark/90 backdrop-blur-md border-b border-ms-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ms-accent to-ms-teal flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="music" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight block leading-none">MuseScore 4</span>
+                        <span class="text-xs text-slate-400">Notación Musical Digital</span>
+                    </div>
+                </a>
+
+                <!-- Menú de navegación (Escritorio) -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#inicio" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-ms-surface transition-colors">Inicio</a>
+                    <a href="#modulo-1" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-ms-surface transition-colors">Módulo 1</a>
+                    <a href="#modulo-2" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-ms-surface transition-colors">Módulo 2</a>
+                    <a href="#modulo-3" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-ms-surface transition-colors">Módulo 3</a>
+                    <a href="#modulo-4" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-ms-surface transition-colors">Módulo 4</a>
+                </nav>
+
+                <!-- Botón descarga + Menú móvil -->
+                <div class="flex items-center gap-2">
+                    <a href="https://musescore.org/es" target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ms-accent hover:bg-ms-accentHover text-white text-sm font-semibold transition-all shadow-md shadow-blue-500/20">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        Descargar v4
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Abrir menú"
+                            class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-ms-surface transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú móvil desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ms-surface border-b border-ms-border px-4 pt-2 pb-4 space-y-1">
+            <a href="#inicio" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-ms-card">Inicio</a>
+            <a href="#modulo-1" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-ms-card">Módulo 1: Fundamentos</a>
+            <a href="#modulo-2" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-ms-card">Módulo 2: Escritura y Práctica</a>
+            <a href="#modulo-3" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-ms-card">Módulo 3: Edición y Maquetación</a>
+            <a href="#modulo-4" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-ms-card">Módulo 4: Audio y Finalización</a>
+            <a href="https://musescore.org/es" target="_blank" rel="noopener noreferrer"
+               class="mt-2 flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-ms-accent text-white text-sm font-semibold">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Descargar MuseScore 4
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow">
+
+        <!-- Sección Hero / Inicio -->
+        <section id="inicio" class="relative overflow-hidden py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-ms-border/60">
+            <!-- Fondos decorativos sutiles -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-600/15 blur-[120px] rounded-full pointer-events-none"></div>
+
+            <div class="relative max-w-5xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ms-surface border border-ms-border text-xs sm:text-sm font-medium text-blue-400 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-ms-teal animate-pulse"></span>
+                    Curso Completo • MuseScore Studio (v4)
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
+                    Notación Musical Asistida por Computador:
+                    <span class="bg-gradient-to-r from-blue-400 to-teal-300 bg-clip-text text-transparent">MuseScore 4</span>
+                </h1>
+
+                <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed mb-10">
+                    ¡Bienvenido/a! En este espacio encontrarás todas las presentaciones teóricas (PPT) y fichas de aplicación práctica organizadas por módulos para dominar la escritura, maquetación y producción de partituras digitales.
+                </p>
+
+                <!-- Accesos rápidos a los 4 módulos -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left max-w-5xl mx-auto">
+                    <a href="#modulo-1" class="group p-5 rounded-2xl bg-ms-surface border border-ms-border hover:border-ms-accent transition-all hover:-translate-y-1 shadow-lg">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-3 group-hover:bg-ms-accent group-hover:text-white transition-colors">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white mb-1">Módulo 1</h3>
+                        <p class="text-xs text-slate-400">Fundamentos, interfaz y creación de tu primer score.</p>
+                    </a>
+
+                    <a href="#modulo-2" class="group p-5 rounded-2xl bg-ms-surface border border-ms-border hover:border-ms-teal transition-all hover:-translate-y-1 shadow-lg">
+                        <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center mb-3 group-hover:bg-ms-teal group-hover:text-white transition-colors">
+                            <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white mb-1">Módulo 2</h3>
+                        <p class="text-xs text-slate-400">Fichas prácticas, percusión, guitarra, charango y coro.</p>
+                    </a>
+
+                    <a href="#modulo-3" class="group p-5 rounded-2xl bg-ms-surface border border-ms-border hover:border-purple-400 transition-all hover:-translate-y-1 shadow-lg">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-3 group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                            <i data-lucide="layout-template" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white mb-1">Módulo 3</h3>
+                        <p class="text-xs text-slate-400">Propiedades, estilos, marcos y gestión de partes.</p>
+                    </a>
+
+                    <a href="#modulo-4" class="group p-5 rounded-2xl bg-ms-surface border border-ms-border hover:border-amber-400 transition-all hover:-translate-y-1 shadow-lg">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                            <i data-lucide="sliders" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white mb-1">Módulo 4</h3>
+                        <p class="text-xs text-slate-400">Preferencias, el Mezclador y exportación de archivos.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de búsqueda y filtros -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+            <div class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between bg-ms-surface p-4 rounded-2xl border border-ms-border">
+                <div class="relative flex-grow max-w-md">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="search-input" type="text" placeholder="Buscar PPT o ficha (ej. percusión, coro, mezclador)..."
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-ms-dark border border-ms-border text-sm text-white placeholder-slate-400 focus:outline-none focus:border-ms-accent transition-colors">
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-ms-accent text-white transition-colors">Todos (16)</button>
+                    <button data-filter="ppt" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-ms-card text-slate-300 hover:text-white transition-colors">Presentaciones (PPT)</button>
+                    <button data-filter="ficha" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-ms-card text-slate-300 hover:text-white transition-colors">Fichas de Aplicación</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contenedor de Módulos (Generado dinámicamente con JS para fácil edición de enlaces) -->
+        <div id="modules-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+            <!-- Los módulos se renderizan aquí -->
+        </div>
+
+        <!-- Sección de Descarga MuseHub -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <div class="rounded-3xl bg-gradient-to-br from-ms-surface to-ms-card border border-ms-border p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-2">¿Aún no tienes instalado MuseScore 4?</h2>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+                        Descarga la versión oficial gratuita junto con <strong>MuseHub</strong> para acceder a las librerías de sonido orquestales <em>Muse Sounds</em> y trabajar con la mejor calidad de audio.
+                    </p>
+                </div>
+                <a href="https://musescore.org/es" target="_blank" rel="noopener noreferrer"
+                   class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-ms-accent hover:bg-ms-accentHover text-white font-semibold transition-all shadow-lg shadow-blue-500/25">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    Ir a MuseScore.org
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-ms-surface border-t border-ms-border py-8 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <p>© 2026 Curso de Notación Musical Asistida por Computador — MuseScore 4</p>
+            <p>Organizado para estudio y práctica musical</p>
+        </div>
+    </footer>
+
+    <!-- Modal de aviso cuando un enlace aún no está configurado -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-ms-surface border border-ms-border rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center">
+                        <i data-lucide="link" class="w-5 h-5"></i>
+                    </div>
+                    <h3 id="modal-title" class="font-bold text-white text-lg leading-tight">Recurso pendiente</h3>
+                </div>
+                <button id="close-modal" class="p-1 text-slate-400 hover:text-white rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Este espacio está listo para tu archivo de Google Drive. Para activarlo, abre el archivo <code class="px-1.5 py-0.5 rounded bg-ms-dark text-blue-300">index.html</code> y reemplaza el <code class="px-1.5 py-0.5 rounded bg-ms-dark text-teal-300">#</code> en la propiedad <code class="px-1.5 py-0.5 rounded bg-ms-dark text-amber-300">url</code> por el enlace compartido de tu presentación o ficha.
+            </p>
+            <button id="ok-modal" class="w-full py-2.5 rounded-xl bg-ms-accent hover:bg-ms-accentHover text-white font-semibold text-sm transition-colors">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * DATOS DEL CURSO
+         * =================================================================
+         * INSTRUCCIONES PARA EL DOCENTE:
+         * Reemplaza '#' en cada campo `url: "#"` por el enlace real de
+         * tu archivo en Google Drive (con permiso "Cualquier persona con el enlace puede ver").
+         */
+        const modulesData = [
+            {
+                id: "modulo-1",
+                number: "Módulo 1",
+                title: "Fundamentos e Interfaz",
+                description: "Conoce el panorama de la notación digital, las novedades de MuseScore 4 y crea tu primera partitura.",
+                color: "blue",
+                items: [
+                    {
+                        type: "ppt",
+                        badge: "PPT 1",
+                        title: "Introducción a la notación musical asistida por computador",
+                        description: "Historia, ventajas y herramientas principales de la edición digital de partituras.",
+                        url: "#"
+                    },
+                    {
+                        type: "ppt",
+                        badge: "PPT 2",
+                        title: "Descripción de MuseScore Studio (v4)",
+                        description: "Novedades de la versión 4, motor de grabado, MuseHub y flujo de trabajo general.",
+                        url: "#"
+                    },
+                    {
+                        type: "ppt",
+                        badge: "PPT 3",
+                        title: "Conociendo la interfaz de usuario",
+                        description: "Recorrido por la pantalla de inicio, barras de herramientas, paletas y panel de Propiedades.",
+                        url: "#"
+                    },
+                    {
+                        type: "ppt",
+                        badge: "PPT 4",
+                        title: "Crea un score",
+                        description: "Paso a paso para elegir instrumentos, armadura de clave, compás, tempo y datos del título.",
+                        url: "#"
+                    }
+                ]
+            },
+            {
+                id: "modulo-2",
+                number: "Módulo 2",
+                title: "Escritura, Práctica e Instrumentos",
+                description: "Desarrolla velocidad y precisión mediante fichas de aplicación y aprende reglas específicas para percusión, cuerdas y coro.",
+                color: "teal",
+                items: [
+                    {
+                        type: "ficha",
+                        badge: "Ficha 1",
+                        title: "Métodos de entrada",
+                        description: "Aprende a ingresar notas usando el teclado del computador, el ratón y atajos rápidos.",
+                        url: "#"
+                    },
+                    {
+                        type: "ficha",
+                        badge: "Ficha 2",
+                        title: "Paletas de edición",
+                        description: "Uso de articulaciones, dinámicas, ligaduras, barras de repetición y otros símbolos esenciales.",
+                        url: "#"
+                    },
+                    {
+                        type: "ficha",
+                        badge: "Ficha 3",
+                        title: "Valores irregulares",
+                        description: "Ejercicios prácticos para escribir tresillos, quintillos y otras subdivisiones irregulares.",
+                        url: "#"
+                    },
+                    {
+                        type: "ficha",
+                        badge: "Ficha 4",
+                        title: "Notación armónica (por intervalos armónicos)",
+                        description: "Cómo construir acordes e intervalos verticales de forma rápida en un mismo pentagrama.",
+                        url: "#"
+                    },
+                    {
+                        type: "ficha",
+                        badge: "Ficha 5",
+                        title: "Notación por voces (capas)",
+                        description: "Escritura polifónica utilizando las 4 voces independientes dentro de un mismo compás.",
+                        url: "#"
+                    },
+                    {
+                        type: "ppt",
+                        badge: "PPT 5",
+                        title: "Notación para percusión",
+                        description: "Configuración de kits de batería, percusión sin afinación definida, cabezas de nota y voces.",
+                        url: "#"
+                    },
+                    {
+                        type: "ficha",
+                        badge: "Ficha 6",
+                        title: "Notación para instrumentos de cuerda (Guitarra - Charango)",
+                        description: "Trabajo con tablaturas, digitaciones, cejillas, rasgueos y afinaciones específicas.",
+                        url: "#"
+                    },
+                    {
+                        type: "ficha",
+                        badge: "Ficha 7",
+                        title: "Notación para coro",
+                        description: "Escritura de texto/letras, guiones silábicos, melismas y distribución de voces corales (SATB).",
+                        url: "#"
+                    }
+                ]
+            },
+            {
+                id: "modulo-3",
+                number: "Módulo 3",
+                title: "Edición, Maquetación y Partes",
+                description: "Controla cada detalle visual para que tus partituras y particellas luzcan limpias y listas para imprimir.",
+                color: "purple",
+                items: [
+                    {
+                        type: "ppt",
+                        badge: "PPT 6",
+                        title: "La paleta Propiedades",
+                        description: "Ajustes finos de elementos individuales (el equivalente al antiguo 'Inspector').",
+                        url: "#"
+                    },
+                    {
+                        type: "ppt",
+                        badge: "PPT 7",
+                        title: "Menú de estilos",
+                        description: "Modificación global de fuentes, tamaños de página, espaciado entre pentagramas y reglas de diseño.",
+                        url: "#"
+                    },
+                    {
+                        type: "ppt",
+                        badge: "PPT 8",
+                        title: "Marcos",
+                        description: "Inserción y configuración de marcos verticales, horizontales y de texto para títulos e imágenes.",
+                        url: "#"
+                    },
+                    {
+                        type: "ppt",
+                        badge: "PPT 9",
+                        title: "Menú de partes",
+                        description: "Creación, organización y edición independiente de particellas sin alterar el score general.",
+                        url: "#"
+                    }
+                ]
+            },
+            {
+                id: "modulo-4",
+                number: "Módulo 4",
+                title: "Audio, Preferencias y Exportación",
+                description: "Personaliza MuseScore 4, balancea tus sonidos con el Mezclador y exporta tu trabajo en cualquier formato.",
+                color: "amber",
+                items: [
+                    {
+                        type: "ppt",
+                        badge: "PPT 10",
+                        title: "Menú de preferencias",
+                        description: "Ajustes de audio, MIDI, carpetas de guardado automático, atajos de teclado y apariencia.",
+                        url: "#"
+                    },
+                    {
+                        type: "ppt",
+                        badge: "PPT 11",
+                        title: "El mezclador",
+                        description: "Balance de volúmenes, paneo, efectos y selección de sonidos (Muse Sounds, SoundFonts y VST3).",
+                        url: "#"
+                    },
+                    {
+                        type: "ppt",
+                        badge: "PPT 12",
+                        title: "Exportar archivos",
+                        description: "Exportación correcta a PDF (partitura y partes), audio (MP3, WAV, FLAC), MIDI y MusicXML.",
+                        url: "#"
+                    }
+                ]
+            }
+        ];
+
+        const colorClasses = {
+            blue:   { badge: "bg-blue-500/15 text-blue-400 border-blue-500/30", heading: "text-blue-400" },
+            teal:   { badge: "bg-teal-500/15 text-teal-400 border-teal-500/30", heading: "text-teal-400" },
+            purple: { badge: "bg-purple-500/15 text-purple-400 border-purple-500/30", heading: "text-purple-400" },
+            amber:  { badge: "bg-amber-500/15 text-amber-400 border-amber-500/30", heading: "text-amber-400" }
+        };
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        function renderModules() {
+            const container = document.getElementById('modules-container');
+            container.innerHTML = '';
+
+            let totalVisible = 0;
+
+            modulesData.forEach(mod => {
+                const filteredItems = mod.items.filter(item => {
+                    const matchesFilter = currentFilter === 'all' || item.type === currentFilter;
+                    const q = currentSearch.toLowerCase();
+                    const matchesSearch =
+                        item.title.toLowerCase().includes(q) ||
+                        item.description.toLowerCase().includes(q) ||
+                        item.badge.toLowerCase().includes(q);
+                    return matchesFilter && matchesSearch;
+                });
+
+                if (filteredItems.length === 0) return;
+                totalVisible += filteredItems.length;
+
+                const section = document.createElement('section');
+                section.id = mod.id;
+                section.className = 'scroll-mt-24';
+
+                const colors = colorClasses[mod.color];
+
+                const cardsHtml = filteredItems.map(item => {
+                    const isPpt = item.type === 'ppt';
+                    const iconName = isPpt ? 'presentation' : 'file-text';
+                    const typeLabel = isPpt ? 'Presentación' : 'Ficha práctica';
+                    const typeStyle = isPpt
+                        ? 'bg-blue-500/10 text-blue-300'
+                        : 'bg-teal-500/10 text-teal-300';
+
+                    return `
+                        <article class="flex flex-col justify-between p-5 rounded-2xl bg-ms-surface border border-ms-border hover:border-slate-500 transition-all shadow-md group">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${typeStyle} inline-flex items-center gap-1.5">
+                                        <i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>
+                                        ${item.badge}
+                                    </span>
+                                    <span class="text-[11px] text-slate-400">${typeLabel}</span>
+                                </div>
+                                <h3 class="font-bold text-white text-base leading-snug mb-2 group-hover:text-blue-300 transition-colors">
+                                    ${item.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
+                                    ${item.description}
+                                </p>
+                            </div>
+                            <button onclick="openResource('${item.url}', '${item.title.replace(/'/g, "\\'")}')"
+                                    class="w-full py-2.5 px-4 rounded-xl bg-ms-card hover:bg-ms-accent text-slate-200 hover:text-white text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 border border-ms-border hover:border-ms-accent">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                                Abrir recurso
+                            </button>
+                        </article>
+                    `;
+                }).join('');
+
+                section.innerHTML = `
+                    <div class="mb-6">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${colors.badge} mb-2">
+                            ${mod.number}
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">${mod.title}</h2>
+                        <p class="text-sm sm:text-base text-slate-400 max-w-2xl">${mod.description}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        ${cardsHtml}
+                    </div>
+                `;
+
+                container.appendChild(section);
+            });
+
+            if (totalVisible === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 bg-ms-surface rounded-2xl border border-ms-border">
+                        <i data-lucide="search-x" class="w-10 h-10 text-slate-500 mx-auto mb-3"></i>
+                        <p class="text-slate-300 font-semibold">No se encontraron recursos con ese filtro.</p>
+                        <p class="text-xs text-slate-400 mt-1">Intenta buscar otra palabra o selecciona "Todos".</p>
+                    </div>
+                `;
+            }
+
+            lucide.createIcons();
+        }
+
+        function openResource(url, title) {
+            if (!url || url === '#') {
+                document.getElementById('modal-title').textContent = title;
+                document.getElementById('info-modal').classList.remove('hidden');
+            } else {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        // Eventos del modal
+        document.getElementById('close-modal').addEventListener('click', () => {
+            document.getElementById('info-modal').classList.add('hidden');
+        });
+        document.getElementById('ok-modal').addEventListener('click', () => {
+            document.getElementById('info-modal').classList.add('hidden');
+        });
+
+        // Buscador
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderModules();
+        });
+
+        // Botones de filtro
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-ms-accent', 'text-white');
+                    b.classList.add('bg-ms-card', 'text-slate-300');
+                });
+                btn.classList.remove('bg-ms-card', 'text-slate-300');
+                btn.classList.add('bg-ms-accent', 'text-white');
+                currentFilter = btn.dataset.filter;
+                renderModules();
+            });
+        });
+
+        // Menú móvil
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Inicialización
+        window.onload = function () {
+            renderModules();
+        };
+    </script>
+</body>
+</html>
