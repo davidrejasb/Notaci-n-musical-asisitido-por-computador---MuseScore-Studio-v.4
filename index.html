@@ -568,4 +568,32 @@
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-ms-accent', 'text-whit
+                    b.classList.remove('bg-ms-accent', 'text-white');
+                    b.classList.add('bg-ms-card', 'text-slate-300');
+                });
+                btn.classList.remove('bg-ms-card', 'text-slate-300');
+                btn.classList.add('bg-ms-accent', 'text-white');
+                currentFilter = btn.dataset.filter;
+                renderModules();
+            });
+        });
+
+        // Menú móvil
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Inicialización
+        window.onload = function () {
+            renderModules();
+        };
+    </script>
+</body>
+</html>
