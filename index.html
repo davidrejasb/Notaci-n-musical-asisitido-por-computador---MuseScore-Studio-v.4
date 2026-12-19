@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MuseScore Studio 4 - Notación Musical Asistida por Computador</title>
+    <title>Curso MuseScore 4 - Notación Musical Asistida por Computador</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -47,7 +47,7 @@
                         <i data-lucide="music" class="w-5 h-5 text-white"></i>
                     </div>
                     <div>
-                        <span class="font-bold text-lg tracking-tight block leading-none">MuseScore Studio 4</span>
+                        <span class="font-bold text-lg tracking-tight block leading-none">MuseScore 4</span>
                         <span class="text-xs text-slate-400">Notación Musical Digital</span>
                     </div>
                 </a>
@@ -102,12 +102,12 @@
             <div class="relative max-w-5xl mx-auto text-center">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ms-surface border border-ms-border text-xs sm:text-sm font-medium text-blue-400 mb-6">
                     <span class="w-2 h-2 rounded-full bg-ms-teal animate-pulse"></span>
-                    LABORATORIO DE
+                    Curso Completo • MuseScore Studio (v4)
                 </div>
 
                 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
                     Notación Musical Asistida por Computador:
-                    <span class="bg-gradient-to-r from-blue-400 to-teal-300 bg-clip-text text-transparent">MuseScore Studio 4</span>
+                    <span class="bg-gradient-to-r from-blue-400 to-teal-300 bg-clip-text text-transparent">MuseScore 4</span>
                 </h1>
 
                 <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed mb-10">
@@ -193,8 +193,8 @@
     <!-- Pie de página -->
     <footer class="bg-ms-surface border-t border-ms-border py-8 px-4">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <p>© 2026 Notación Musical Asistida por Computador — MuseScore Studio 4</p>
-            <p>By davidrejasb ⸱ MUSICDARB</p>
+            <p>© 2026 Curso de Notación Musical Asistida por Computador — MuseScore 4</p>
+            <p>Organizado para estudio y práctica musical</p>
         </div>
     </footer>
 
@@ -221,6 +221,23 @@
         </div>
     </div>
 
+    <!-- Modal reproductor de video de YouTube integrado -->
+    <div id="video-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-ms-surface border border-ms-border rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-ms-border">
+                <h3 id="video-modal-title" class="font-bold text-white text-sm sm:text-base truncate pr-4">Video clase</h3>
+                <button id="close-video-modal" aria-label="Cerrar video" class="p-1.5 text-slate-400 hover:text-white hover:bg-ms-card rounded-lg transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="relative w-full aspect-video bg-black">
+                <iframe id="video-iframe" class="w-full h-full" src="" title="Reproductor de video"
+                        frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
     <script>
         /**
          * DATOS DEL CURSO
@@ -238,11 +255,11 @@
                 color: "blue",
                 items: [
                     {
-                        type: "ppt",
-                        badge: "PPT 1",
+                        type: "video",
+                        badge: "Video 1",
                         title: "Introducción a la notación musical asistida por computador",
-                        description: "Historia, ventajas y herramientas principales de la edición digital de partituras.",
-                        url: "#"
+                        description: "Grabado digital vs. manuscrito, audio inmediato y formatos de exportación en MuseScore 4.",
+                        url: "https://youtu.be/bTIW_VRTJaM"
                     },
                     {
                         type: "ppt",
@@ -390,43 +407,44 @@
                         description: "Balance de volúmenes, paneo, efectos y selección de sonidos (Muse Sounds, SoundFonts y VST3).",
                         url: "#"
                     },
-                    {
-                        type: "ppt",
-                        badge: "PPT 12",
-                        title: "Exportar archivos",
-                        description: "Exportación correcta a PDF (partitura y partes), audio (MP3, WAV, FLAC), MIDI y MusicXML.",
-                        url: "#"
-                    }
-                ]
+        function getYouTubeEmbedUrl(url) {
+            const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([^&?/]+)/);
+            return match ? `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0` : null;
+        }
+
+        function openResource(url, title) {
+            if (!url || url === '#') {
+                document.getElementById('modal-title').textContent = title;
+                document.getElementById('info-modal').classList.remove('hidden');
+                return;
             }
-        ];
 
-        const colorClasses = {
-            blue:   { badge: "bg-blue-500/15 text-blue-400 border-blue-500/30", heading: "text-blue-400" },
-            teal:   { badge: "bg-teal-500/15 text-teal-400 border-teal-500/30", heading: "text-teal-400" },
-            purple: { badge: "bg-purple-500/15 text-purple-400 border-purple-500/30", heading: "text-purple-400" },
-            amber:  { badge: "bg-amber-500/15 text-amber-400 border-amber-500/30", heading: "text-amber-400" }
-        };
+            const embedUrl = getYouTubeEmbedUrl(url);
+            if (embedUrl) {
+                document.getElementById('video-modal-title').textContent = title;
+                document.getElementById('video-iframe').src = embedUrl;
+                document.getElementById('video-modal').classList.remove('hidden');
+            } else {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+        }
 
-        let currentFilter = 'all';
-        let currentSearch = '';
+        function closeVideoModal() {
+            document.getElementById('video-modal').classList.add('hidden');
+            document.getElementById('video-iframe').src = '';
+        }
 
-        function renderModules() {
-            const container = document.getElementById('modules-container');
-            container.innerHTML = '';
-
-            let totalVisible = 0;
-
-            modulesData.forEach(mod => {
-                const filteredItems = mod.items.filter(item => {
-                    const matchesFilter = currentFilter === 'all' || item.type === currentFilter;
-                    const q = currentSearch.toLowerCase();
-                    const matchesSearch =
-                        item.title.toLowerCase().includes(q) ||
-                        item.description.toLowerCase().includes(q) ||
-                        item.badge.toLowerCase().includes(q);
-                    return matchesFilter && matchesSearch;
-                });
+        // Eventos del modal
+        document.getElementById('close-modal').addEventListener('click', () => {
+            document.getElementById('info-modal').classList.add('hidden');
+        });
+        document.getElementById('ok-modal').addEventListener('click', () => {
+            document.getElementById('info-modal').classList.add('hidden');
+        });
+        document.getElementById('close-video-modal').addEventListener('click', closeVideoModal);
+        document.getElementById('video-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'video-modal') closeVideoModal();
+        });
 
                 if (filteredItems.length === 0) return;
                 totalVisible += filteredItems.length;
@@ -438,14 +456,17 @@
                 const colors = colorClasses[mod.color];
 
                 const cardsHtml = filteredItems.map(item => {
-                    const isPpt = item.type === 'ppt';
-                    const iconName = isPpt ? 'presentation' : 'file-text';
-                    const typeLabel = isPpt ? 'Presentación' : 'Ficha práctica';
-                    const typeStyle = isPpt
-                        ? 'bg-blue-500/10 text-blue-300'
-                        : 'bg-teal-500/10 text-teal-300';
+            const isPpt = item.type === 'ppt';
+            const isVideo = item.type === 'video';
+            const iconName = isVideo ? 'play-circle' : (isPpt ? 'presentation' : 'file-text');
+            const typeLabel = isVideo ? 'Video clase' : (isPpt ? 'Presentación' : 'Ficha práctica');
+            const typeStyle = isVideo
+                ? 'bg-rose-500/15 text-rose-300'
+                : (isPpt ? 'bg-blue-500/10 text-blue-300' : 'bg-teal-500/10 text-teal-300');
+            const btnLabel = isVideo ? 'Ver video' : 'Abrir recurso';
+            const btnIcon = isVideo ? 'play' : 'external-link';
 
-                    return `
+            return `
                         <article class="flex flex-col justify-between p-5 rounded-2xl bg-ms-surface border border-ms-border hover:border-slate-500 transition-all shadow-md group">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
@@ -464,12 +485,12 @@
                             </div>
                             <button onclick="openResource('${item.url}', '${item.title.replace(/'/g, "\\'")}')"
                                     class="w-full py-2.5 px-4 rounded-xl bg-ms-card hover:bg-ms-accent text-slate-200 hover:text-white text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 border border-ms-border hover:border-ms-accent">
-                                <i data-lucide="external-link" class="w-4 h-4"></i>
-                                Abrir recurso
+                                <i data-lucide="${btnIcon}" class="w-4 h-4"></i>
+                                ${btnLabel}
                             </button>
                         </article>
                     `;
-                }).join('');
+        }).join('');
 
                 section.innerHTML = `
                     <div class="mb-6">
