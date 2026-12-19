@@ -407,6 +407,118 @@
                         description: "Balance de volúmenes, paneo, efectos y selección de sonidos (Muse Sounds, SoundFonts y VST3).",
                         url: "#"
                     },
+                    {
+                        type: "ppt",
+                        badge: "PPT 12",
+                        title: "Exportar archivos",
+                        description: "Salida profesional en PDF, audio (MP3, WAV, FLAC), MIDI y MusicXML.",
+                        url: "#"
+                    }
+                ]
+            }
+        ];
+
+        const colorClasses = {
+            blue: { badge: 'bg-blue-500/15 text-blue-400 border-blue-500/30' },
+            teal: { badge: 'bg-teal-500/15 text-teal-400 border-teal-500/30' },
+            purple: { badge: 'bg-purple-500/15 text-purple-400 border-purple-500/30' },
+            amber: { badge: 'bg-amber-500/15 text-amber-400 border-amber-500/30' }
+        };
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        function renderModules() {
+            const container = document.getElementById('modules-container');
+            container.innerHTML = '';
+            let totalVisible = 0;
+
+            modulesData.forEach(mod => {
+                const filteredItems = mod.items.filter(item => {
+                    const matchesFilter = currentFilter === 'all' || item.type === currentFilter;
+                    const q = currentSearch.toLowerCase().trim();
+                    const matchesSearch = !q ||
+                        item.title.toLowerCase().includes(q) ||
+                        item.description.toLowerCase().includes(q) ||
+                        item.badge.toLowerCase().includes(q);
+                    return matchesFilter && matchesSearch;
+                });
+
+                if (filteredItems.length === 0) return;
+                totalVisible += filteredItems.length;
+
+                const section = document.createElement('section');
+                section.id = mod.id;
+                section.className = 'scroll-mt-24';
+
+                const colors = colorClasses[mod.color];
+
+                const cardsHtml = filteredItems.map(item => {
+                    const isPpt = item.type === 'ppt';
+                    const isVideo = item.type === 'video';
+                    const iconName = isVideo ? 'play-circle' : (isPpt ? 'presentation' : 'file-text');
+                    const typeLabel = isVideo ? 'Video clase' : (isPpt ? 'Presentación' : 'Ficha práctica');
+                    const typeStyle = isVideo
+                        ? 'bg-rose-500/15 text-rose-300'
+                        : (isPpt ? 'bg-blue-500/10 text-blue-300' : 'bg-teal-500/10 text-teal-300');
+                    const btnLabel = isVideo ? 'Ver video' : 'Abrir recurso';
+                    const btnIcon = isVideo ? 'play' : 'external-link';
+
+                    return `
+                        <article class="flex flex-col justify-between p-5 rounded-2xl bg-ms-surface border border-ms-border hover:border-slate-500 transition-all shadow-md group">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${typeStyle} inline-flex items-center gap-1.5">
+                                        <i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>
+                                        ${item.badge}
+                                    </span>
+                                    <span class="text-[11px] text-slate-400">${typeLabel}</span>
+                                </div>
+                                <h3 class="font-bold text-white text-base leading-snug mb-2 group-hover:text-blue-300 transition-colors">
+                                    ${item.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
+                                    ${item.description}
+                                </p>
+                            </div>
+                            <button onclick="openResource('${item.url}', '${item.title.replace(/'/g, "\\'")}')"
+                                    class="w-full py-2.5 px-4 rounded-xl bg-ms-card hover:bg-ms-accent text-slate-200 hover:text-white text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 border border-ms-border hover:border-ms-accent">
+                                <i data-lucide="${btnIcon}" class="w-4 h-4"></i>
+                                ${btnLabel}
+                            </button>
+                        </article>
+                    `;
+                }).join('');
+
+                section.innerHTML = `
+                    <div class="mb-6">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${colors.badge} mb-2">
+                            ${mod.number}
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">${mod.title}</h2>
+                        <p class="text-sm sm:text-base text-slate-400 max-w-2xl">${mod.description}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        ${cardsHtml}
+                    </div>
+                `;
+
+                container.appendChild(section);
+            });
+
+            if (totalVisible === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 bg-ms-surface rounded-2xl border border-ms-border">
+                        <i data-lucide="search-x" class="w-10 h-10 text-slate-500 mx-auto mb-3"></i>
+                        <p class="text-slate-300 font-semibold">No se encontraron recursos con ese filtro.</p>
+                        <p class="text-xs text-slate-400 mt-1">Intenta buscar otra palabra o selecciona "Todos".</p>
+                    </div>
+                `;
+            }
+
+            lucide.createIcons();
+        }
+
         function getYouTubeEmbedUrl(url) {
             const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([^&?/]+)/);
             return match ? `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0` : null;
@@ -446,98 +558,6 @@
             if (e.target.id === 'video-modal') closeVideoModal();
         });
 
-                if (filteredItems.length === 0) return;
-                totalVisible += filteredItems.length;
-
-                const section = document.createElement('section');
-                section.id = mod.id;
-                section.className = 'scroll-mt-24';
-
-                const colors = colorClasses[mod.color];
-
-                const cardsHtml = filteredItems.map(item => {
-            const isPpt = item.type === 'ppt';
-            const isVideo = item.type === 'video';
-            const iconName = isVideo ? 'play-circle' : (isPpt ? 'presentation' : 'file-text');
-            const typeLabel = isVideo ? 'Video clase' : (isPpt ? 'Presentación' : 'Ficha práctica');
-            const typeStyle = isVideo
-                ? 'bg-rose-500/15 text-rose-300'
-                : (isPpt ? 'bg-blue-500/10 text-blue-300' : 'bg-teal-500/10 text-teal-300');
-            const btnLabel = isVideo ? 'Ver video' : 'Abrir recurso';
-            const btnIcon = isVideo ? 'play' : 'external-link';
-
-            return `
-                        <article class="flex flex-col justify-between p-5 rounded-2xl bg-ms-surface border border-ms-border hover:border-slate-500 transition-all shadow-md group">
-                            <div>
-                                <div class="flex items-center justify-between gap-2 mb-3">
-                                    <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${typeStyle} inline-flex items-center gap-1.5">
-                                        <i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>
-                                        ${item.badge}
-                                    </span>
-                                    <span class="text-[11px] text-slate-400">${typeLabel}</span>
-                                </div>
-                                <h3 class="font-bold text-white text-base leading-snug mb-2 group-hover:text-blue-300 transition-colors">
-                                    ${item.title}
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
-                                    ${item.description}
-                                </p>
-                            </div>
-                            <button onclick="openResource('${item.url}', '${item.title.replace(/'/g, "\\'")}')"
-                                    class="w-full py-2.5 px-4 rounded-xl bg-ms-card hover:bg-ms-accent text-slate-200 hover:text-white text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 border border-ms-border hover:border-ms-accent">
-                                <i data-lucide="${btnIcon}" class="w-4 h-4"></i>
-                                ${btnLabel}
-                            </button>
-                        </article>
-                    `;
-        }).join('');
-
-                section.innerHTML = `
-                    <div class="mb-6">
-                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${colors.badge} mb-2">
-                            ${mod.number}
-                        </span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">${mod.title}</h2>
-                        <p class="text-sm sm:text-base text-slate-400 max-w-2xl">${mod.description}</p>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                        ${cardsHtml}
-                    </div>
-                `;
-
-                container.appendChild(section);
-            });
-
-            if (totalVisible === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-16 bg-ms-surface rounded-2xl border border-ms-border">
-                        <i data-lucide="search-x" class="w-10 h-10 text-slate-500 mx-auto mb-3"></i>
-                        <p class="text-slate-300 font-semibold">No se encontraron recursos con ese filtro.</p>
-                        <p class="text-xs text-slate-400 mt-1">Intenta buscar otra palabra o selecciona "Todos".</p>
-                    </div>
-                `;
-            }
-
-            lucide.createIcons();
-        }
-
-        function openResource(url, title) {
-            if (!url || url === '#') {
-                document.getElementById('modal-title').textContent = title;
-                document.getElementById('info-modal').classList.remove('hidden');
-            } else {
-                window.open(url, '_blank', 'noopener,noreferrer');
-            }
-        }
-
-        // Eventos del modal
-        document.getElementById('close-modal').addEventListener('click', () => {
-            document.getElementById('info-modal').classList.add('hidden');
-        });
-        document.getElementById('ok-modal').addEventListener('click', () => {
-            document.getElementById('info-modal').classList.add('hidden');
-        });
-
         // Buscador
         document.getElementById('search-input').addEventListener('input', (e) => {
             currentSearch = e.target.value;
@@ -548,32 +568,4 @@
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-ms-accent', 'text-white');
-                    b.classList.add('bg-ms-card', 'text-slate-300');
-                });
-                btn.classList.remove('bg-ms-card', 'text-slate-300');
-                btn.classList.add('bg-ms-accent', 'text-white');
-                currentFilter = btn.dataset.filter;
-                renderModules();
-            });
-        });
-
-        // Menú móvil
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-
-        // Inicialización
-        window.onload = function () {
-            renderModules();
-        };
-    </script>
-</body>
-</html>
+                    b.classList.remove('bg-ms-accent', 'text-whit
